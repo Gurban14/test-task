@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useStore } from '@/store'
+import NumberInput from '@/components/NumberInput'
 
 export default function Settings() {
   const minimumAgeInMonths = useStore((state) => state.minimumAgeInMonths)
@@ -18,13 +19,10 @@ export default function Settings() {
           MINIMUM AGE
         </label>
         <div className="flex items-center gap-2">
-          <input
+          <NumberInput
             id="min-age-input"
-            type="text"
             value={minimumAgeInMonths}
-            onChange={(e) => setMinimumAgeInMonths(Number(e.target.value) || 0)}
-            className="border border-gray-300 rounded px-2 py-1 text-lg outline-none"
-            placeholder="0"
+            onChange={setMinimumAgeInMonths}
           />
           <span className="text-gray-600">months</span>
         </div>
